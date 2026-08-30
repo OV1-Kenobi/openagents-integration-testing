@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "openagents": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OpenAgents (Coder balance)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8787"
+      },
+      "models": {
+        "glm-5.3-flash": {
+          "name": "GLM 5.3 Flash (via Coder balance)"
+        }
+      }
+    }
+  },
+  "permission": {
+    "edit": false,
+    "bash": false,
+    "webfetch": false
+  }
+}

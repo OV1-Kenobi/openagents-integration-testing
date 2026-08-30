@@ -1,0 +1,4 @@
+# Keep shell scripts executable-safe across platforms (bash breaks on CRLF)
+*.sh text eol=lf
+*.py text eol=lf
+*.log text eol=lf

@@ -1,0 +1,16 @@
+# wrapper-argv-sample.log — delegate child argv contract (T08)
+
+Captured from `/tmp/wrapper-v4.log` during the successful Orchestrator delegate runs (2026-08-29).
+Paths trimmed for readability. This is the evidence for the delegate → child contract:
+
+    delegate invokes:  <child-command> run --format json --model <lane-model> --dir <worktree> <prompt>
+
+```
+[wrapper v4] argv: run --format json --model ollama-local/qwen2.5-coder:7b --dir /tmp/oa-delegate-9169-…/child-1 You are the Orchestrator. Reply with exactly: ORCHESTRATOR-PRIMARY-OK and stop.
+[wrapper v4] prefix=run --format json --model ollama-local/qwen2.5-coder:7b --dir /tmp/oa-delegate-9169-…/child-1 prompt=You are the Orchestrator. Reply with exactly: ORCHESTRATOR-PRIMARY-OK and stop.
+
+[wrapper v4] argv: run --format json --model ollama-local/qwen2.5-coder:7b --dir /tmp/oa-delegate-9364-…/child-1 You are the Orchestrator coordinating Livingry work. Reply with exactly: ORCHESTRATOR-PRIMARY-CONFIRMED and stop.
+[wrapper v4] prefix=run --format json --model ollama-local/qwen2.5-coder:7b --dir /tmp/oa-delegate-9364-…/child-1 prompt=You are the Orchestrator coordinating Livingry work. Reply with exactly: ORCHESTRATOR-PRIMARY-CONFIRMED and stop.
+```
+
+Both runs completed `child ok` (58.9 s and 44.6 s respectively) after the wrapper injected `--agent orchestrator` before the prompt.

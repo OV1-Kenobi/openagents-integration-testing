@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Example: adding the two integration providers to an existing opencode.jsonc.
+  // Copy the "provider" entries you need into your own config's "provider" object.
+  //
+  // "openagents-billed" → cloud inference billed to a Coder thread grant,
+  //   served by the loopback shim (scripts/oa-inference-shim.py) on 127.0.0.1:8787.
+  //   Requires the shim running: health check http://127.0.0.1:8787/health
+  //
+  // "ollama-local" → zero-token local inference via Ollama on the Windows host,
+  //   reached from WSL2 at the gateway IP. Replace 172.23.80.1 with your gateway:
+  //   ip route show default | awk '{print $3}'
+  "provider": {
+    "openagents-billed": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OpenAgents (Coder-billed)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8787"
+      },
+      "models": {
+        "glm-5.3-flash": {
+          "name": "GLM-5.3 Flash (Coder-billed)"
+        },
+        "glm-5.1": {
+          "name": "GLM-5.1 (Coder-billed)"
+        }
+      }
+    },
+    "ollama-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (localhost / gateway)",
+      "options": {
+        "baseURL": "http://172.23.80.1:11434/v1"
+      },
+      "models": {
+        "qwen2.5-coder:7b": {
+          "name": "Qwen2.5 Coder 7B (local)",
+          "limit": { "context": 32768, "output": 4096 }
+        },
+        "minicpm-v4.6": {
+          "name": "MiniCPM-V 4.6 (local vision)",
+          "limit": { "context": 32768, "output": 4096 }
+        }
+      }
+    }
+  }
+}
