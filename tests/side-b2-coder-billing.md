@@ -79,11 +79,20 @@ coder api "/api/v1/threads?limit=3"   (or /api/v1/threads/<id>)
 
 **Post-fix verification:** health `200 {"status":"ok","token_set":true}` → inference `HTTP 200` streamed → ledger +41 tokens.
 
-## T16 — Multiple simultaneous sessions on one shim (live)
+## T16 — Multiple simultaneous sessions on one shim (live, quantified)
 
-Two OpenCode sessions in different windows generating through the same shim (`127.0.0.1:8787`) at the same time — both completed normally, no interleaving artifacts, no dropped requests. The shim uses `ThreadingHTTPServer` (thread per request). Both sessions shared one grant thread.
+Two OpenCode sessions in different windows generating through the same shim (`127.0.0.1:8787`) at the same time. Ledger after the concurrent period:
 
-**Implications:** one shim can serve many sessions (resource-light); spend attribution per session needs per-session grants (mint one thread per session and run one shim instance per token/port, or extend the shim to select grants per request — the latter is future work).
+```
+thread 9356d6ad:  calls: 256 | input_tokens: 48,885,057 | output_tokens: 153,511 | total: 49,038,568 | status: open
+```
+
+Zero failures, no interleaving artifacts, no dropped requests across 256 calls. The shim uses `ThreadingHTTPServer` (thread per request).
+
+**Implications:**
+- One shim comfortably serves many concurrent sessions; it is resource-light (pure pass-through).
+- All sessions sharing a shim bill to one grant thread. Spend attribution per session needs per-session grants (one shim instance per token/port, or shim-side grant routing — future work).
+- Context re-send dominates input tokens in agent workloads (48.9M in vs 153.5K out here) — the cost driver to model after the promo ends 2026-08-31.
 
 ## Re-run after promo expiry
 

@@ -19,7 +19,7 @@ All tests executed 2026-08-29/30 on the stack described in `docs/01-environment-
 | T13 | Grant token + shim → inference | Side B2 billing | PASS — `200`, `zai/glm-5.3-flash` streamed | same |
 | T14 | Ledger tracks shim spend | Side B2 billing | PASS — 41 tokens (21 in / 20 out) recorded, $0.00 promo | same + `evidence/ledger-samples.md` |
 | T15 | Flash model live failure + fix (wsl.exe quoting) | Side B2 billing | PASS after fix — root cause F5; shim healthy, inference 200, ledger moved | same |
-| T16 | Multiple simultaneous OpenCode sessions on one shim | Side B2 billing | PASS (live) — two sessions generating concurrently through one ThreadingHTTPServer shim | same |
+| T16 | Multiple simultaneous OpenCode sessions on one shim | Side B2 billing | PASS — **256 calls** through one ThreadingHTTPServer shim from two concurrent sessions, ~48.9M in / ~153.5K out tokens, zero failures | same |
 | T17 | Forum topic create via `coder api` | Forum | PASS — topic visible, correct author | `tests/forum-cli-posting.md` |
 | T18 | Forum POST field-name probes (`body`/`content`/`board`/…) | Forum | Documented — all 400 except `body_text` | same |
 | T19 | CLI update to 0.2.0/0.3.0/0.3.4 linux-x86_64 | Tooling | FAIL (documented) — release 404s | `docs/03` F4 |
